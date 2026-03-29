@@ -1,0 +1,390 @@
+/* COMPARISON SECTION & SLAH DIVIDER */
+.comparison-section-wrapper {
+  position: relative;
+  width: 100vw;
+  margin-top: -6vw; 
+  padding-top: 6px; 
+  z-index: 2;
+  background: var(--primary-color); 
+  /* Slash DOWN from left to right (Mirrored angle) */
+  clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%);
+}
+
+.comparison-section {
+  background-color: #020305; /* Slightly darker than glob bg for contrast */
+  clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%);
+  padding: 12vw 2rem 10rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.comparison-content-row {
+  display: flex;
+  gap: 4rem;
+  width: 100%;
+  max-width: 1100px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* SLIDER COMPONENT */
+.slider-container {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: 380px;
+  flex-shrink: 0;
+  border-radius: 30px;
+  /* Removed overflow hidden to allow handle to overflow */
+  background: #090a0f; 
+  margin-top: 2rem;
+  /* Outer Claymorphism Shadow with green accent */
+  box-shadow: 
+    15px 15px 45px rgba(0, 211, 150, 0.15),
+    -10px -10px 30px rgba(255, 255, 255, 0.02);
+}
+
+/* Add inner claymorphism shadow OVER the content using pointer events none */
+.slider-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  pointer-events: none;
+  z-index: 6; /* above panels but below handle */
+  box-shadow: 
+    inset 6px 6px 15px rgba(255, 255, 255, 0.05),
+    inset -6px -6px 15px rgba(0, 0, 0, 0.8);
+}
+
+.panels-wrapper {
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.panel-label {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  left: auto;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.1);
+  z-index: 5;
+}
+
+.right-label {
+  color: #00d396;
+}
+
+/* TRADITIONAL CODE MOCK */
+.code-editor-mock {
+  width: 100%;
+  height: 100%;
+  background: #1e1e1e;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.editor-header {
+  height: 40px;
+  background: #252526;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  border-bottom: 1px solid #333;
+}
+
+.hero-dots {
+  display: flex;
+  gap: 8px;
+  margin-right: 1.5rem;
+}
+
+.hero-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.editor-tab {
+  color: #9cdcfe;
+  font-size: 0.85rem;
+  background: #1e1e1e;
+  padding: 8px 16px;
+  border-top: 2px solid #00d396;
+}
+
+.code-content {
+  padding: 1.25rem 2rem;
+  color: #d4d4d4;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.code-content .keyword { color: #569cd6; }
+.code-content .function { color: #dcdcaa; }
+.code-content .string { color: #ce9178; }
+
+.error-msg {
+  display: inline-block;
+  background: rgba(241, 76, 76, 0.15);
+  color: #f14c4c;
+  font-family: sans-serif;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 1rem;
+  border: 1px solid rgba(241, 76, 76, 0.3);
+  position: relative;
+}
+
+/* Wavy underline simulating IDE error */
+.error-msg::before {
+  content: '';
+  position: absolute;
+  left: -85px;  /* Position over the ` cout << a + b` text */
+  bottom: 0px;
+  width: 80px;
+  height: 4px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='4'%3E%3Cpath d='M0 4 Q 2.5 0, 5 2 T 10 4' fill='transparent' stroke='%23f14c4c' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+}
+
+/* BLOCKLY PANEL */
+.blockly-panel {
+  background: #181920;
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-left: 2px solid #00d396; 
+  z-index: 10; /* Ensures it covers the traditional code label completely */
+}
+
+/* BLOCK REPLICAS */
+.blockly-workspace {
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+}
+
+.blocky-row {
+  display: flex;
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
+}
+
+.blocky-row.connected {
+  margin-top: -4px; /* Simulate locking together */
+}
+
+.v-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: sans-serif;
+  font-weight: bold;
+  font-size: 14px;
+  color: white;
+  position: relative;
+  /* subtle inner highlight */
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+}
+
+/* Notch simulation */
+.v-block::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 16px;
+  width: 24px;
+  height: 6px;
+  border-radius: 0 0 4px 4px;
+  z-index: 1;
+}
+
+.purple-block { background: #b86782; }
+.purple-block::after { background: #b86782; }
+
+.green-block { background: #559d81; }
+.green-block::after { background: #559d81; }
+
+.v-block.nested {
+  padding: 4px 8px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -1px 0 rgba(0,0,0,0.2);
+}
+
+.v-block.nested::after { display: none; } /* Nested blocks don't need bottom notches in this view */
+
+.v-block.nested-math {
+  background: #8b649a;
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); /* Inset math container */
+}
+
+.v-block.nested-math::after { display: none; }
+
+.dropdown {
+  background: rgba(0,0,0,0.15);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.dropdown.op {
+  background: transparent;
+  box-shadow: none;
+  font-weight: bold;
+}
+
+.text-input {
+  background: white;
+  color: #333;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: normal;
+}
+
+/* SLIDER HANDLE UI */
+.slider-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  margin-left: -24px;
+  cursor: ew-resize;
+  z-index: 20; /* Keep significantly higher than slider-line so it renders on top */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  margin-left: -2px; /* Center on current percentage */
+  background: var(--primary-color);
+  box-shadow: 0 0 15px rgba(0, 211, 150, 0.8), 0 0 5px var(--primary-color);
+  z-index: 11;
+  pointer-events: none;
+}
+
+.slider-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #00d396;
+  border: 4px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 211, 150, 0.8);
+  color: white;
+  position: relative;
+  z-index: 11;
+}
+
+.slider-button svg {
+  width: 20px;
+  margin: -4px;
+}
+
+/* COMPARISON TEXT CONTENT */
+.comparison-text-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.side-title {
+  font-size: 2.2rem;
+  color: white;
+  margin-bottom: 0.25rem;
+}
+.side-desc {
+  font-size: 1rem;
+  color: #90909c;
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+.benefits-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.benefits-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.icon-wrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(0, 211, 150, 0.1);
+  color: #00d396;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.benefit-details strong {
+  display: block;
+  font-size: 1.1rem;
+  color: white;
+  margin-bottom: 0.15rem;
+}
+.benefit-details p {
+  color: #80808a;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .comparison-content-row {
+    flex-direction: column;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .slider-container {
+    height: 400px;
+    margin-top: 1rem;
+  }
+  .code-content { font-size: 0.8rem; padding: 1rem; }
+  .blockly-workspace { padding: 1.5rem; transform: scale(0.7); transform-origin: top left; }
+}
