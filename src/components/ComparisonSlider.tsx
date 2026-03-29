@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import './ComparisonSlider.css';
-import Reveal from './Reveal';
 
 export default function ComparisonSlider() {
   const [sliderPosition, setSliderPosition] = useState(50);
@@ -56,7 +55,7 @@ export default function ComparisonSlider() {
         </div>
 
         <div className="comparison-content-row">
-          <Reveal delay={0} style={{ width: '100%', maxWidth: '650px', flexShrink: 0 }}>
+          <div style={{ width: '100%', maxWidth: '650px', flexShrink: 0 }}>
             <div className="slider-container" ref={containerRef}>
             <div className="panels-wrapper">
             {/* BOTTOM PANEL: Traditional Code */}
@@ -152,9 +151,9 @@ export default function ComparisonSlider() {
             </div>
             </div>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.2} style={{ flex: 1, display: 'flex' }}>
+          <div style={{ flex: 1, display: 'flex' }}>
             <div className="comparison-text-content">
             <h3 className="side-title">Ditch the <span className="highlight">Boilerplate</span></h3>
             <p className="side-desc">
@@ -184,7 +183,7 @@ export default function ComparisonSlider() {
               </li>
             </ul>
           </div>
-          </Reveal>
+          </div>
         </div>
       </section>
     </div>

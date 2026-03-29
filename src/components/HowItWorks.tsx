@@ -1,6 +1,5 @@
 import React from 'react';
 import './HowItWorks.css';
-import Reveal from './Reveal';
 
 export default function HowItWorks() {
   const steps = [
@@ -29,8 +28,7 @@ export default function HowItWorks() {
         <div className="timeline-container">
           <div className="timeline-line"></div>
           {steps.map((step, index) => (
-            <Reveal key={index} delay={index * 0.2}>
-              <div className={`timeline-item ${index % 2 === 0 ? 'left' : 'right'}`}>
+              <div key={index} className={`timeline-item ${index % 2 === 0 ? 'left' : 'right'}`}>
                 <div className="timeline-node">
                   <div className="node-inner">{index + 1}</div>
                 </div>
@@ -39,7 +37,6 @@ export default function HowItWorks() {
                   <p>{step.description}</p>
                 </div>
               </div>
-            </Reveal>
           ))}
         </div>
       </section>
