@@ -18,8 +18,7 @@ export default function HowItWorks() {
   ];
 
   return (
-    <div className="how-it-works-wrapper">
-      <section className="how-it-works-section" id="how-it-works">
+    <section className="how-it-works-section" id="how-it-works">
         <div className="section-header">
           <h2 className="section-title">Master Logic in <span className="highlight">3 Steps</span></h2>
           <p className="section-subtitle">From understanding the algorithm to passing the test suite.</p>
@@ -40,6 +39,5 @@ export default function HowItWorks() {
           ))}
         </div>
       </section>
-    </div>
   );
 }

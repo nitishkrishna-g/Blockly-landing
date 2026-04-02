@@ -1,0 +1,33 @@
+/* Shared Slash Divider — single source of truth for all slash angles */
+
+/* Common wrapper base */
+.slash-wrapper-up,
+.slash-wrapper-down {
+  position: relative;
+  width: 100vw;
+  margin-top: -6vw;
+  padding-top: 6px;
+  background: var(--primary-color);
+}
+
+/* Common inner base */
+.slash-inner-up,
+.slash-inner-down {
+  background-color: var(--bg-color);
+}
+
+/* UP direction: left-high, right-low */
+.slash-wrapper-up {
+  clip-path: polygon(-2% 6vw, 102% 0, 102% 102%, -2% 102%);
+}
+.slash-inner-up {
+  clip-path: polygon(-2% 6vw, 102% 0, 102% 102%, -2% 102%);
+}
+
+/* DOWN direction: left-low, right-high */
+.slash-wrapper-down {
+  clip-path: polygon(-2% 0, 102% 6vw, 102% 102%, -2% 102%);
+}
+.slash-inner-down {
+  clip-path: polygon(-2% 0, 102% 6vw, 102% 102%, -2% 102%);
+}

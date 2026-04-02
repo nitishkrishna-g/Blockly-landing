@@ -214,20 +214,7 @@ body {
   }
 }
 
-/* FEATURES SECTION & DASH */
-.features-section-wrapper {
-  position: relative;
-  width: 100vw;
-  margin-top: -6vw; 
-  padding-top: 6px; 
-  z-index: 2;
-  background: var(--primary-color); 
-  clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%);
-}
-
 .features-section {
-  background-color: var(--bg-color);
-  clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%);
   padding: 12vw 2rem 12rem 2rem;
 }
 

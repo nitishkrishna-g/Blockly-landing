@@ -35,20 +35,7 @@
   margin: 0 auto;
 }
 
-/* CREATORS SECTION AND SLASH */
-.creators-wrapper {
-  position: relative;
-  width: 100vw;
-  margin-top: -6vw; 
-  padding-top: 6px; 
-  z-index: 2;
-  background: var(--primary-color); 
-  clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%);
-}
-
 .creators-section {
-  background-color: var(--bg-color);
-  clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%);
   padding: 12vw 2rem 12rem 2rem;
   display: flex;
   flex-direction: column;
@@ -118,19 +105,7 @@
 }
 
 /* MISSION SECTION AND SLASH */
-.mission-wrapper {
-  position: relative;
-  width: 100vw;
-  margin-top: -6vw; 
-  padding-top: 6px; 
-  z-index: 2;
-  background: var(--primary-color);
-  clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%); /* Slash Down */
-}
-
 .about-mission {
-  background-color: var(--bg-color);
-  clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%);
   padding: 12vw 2rem 14vw 2rem; /* increased to prevent crushing element against the slash cut */
   display: flex;
   justify-content: center;
@@ -214,19 +189,7 @@
 }
 
 /* CORE VALUES AND SLASH */
-.values-wrapper {
-  position: relative;
-  width: 100vw;
-  margin-top: -6vw; 
-  padding-top: 6px; 
-  z-index: 2;
-  background: var(--primary-color); 
-  clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%); /* Slash Up */
-}
-
 .core-values-section {
-  background-color: var(--bg-color);
-  clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%);
   padding: 10vw 2rem 4rem 2rem; /* significantly reduced bottom padding for footer gap */
   display: flex;
   flex-direction: column;

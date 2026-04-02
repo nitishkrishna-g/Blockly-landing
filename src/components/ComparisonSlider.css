@@ -1,18 +1,4 @@
-/* COMPARISON SECTION & SLAH DIVIDER */
-.comparison-section-wrapper {
-  position: relative;
-  width: 100vw;
-  margin-top: -6vw; 
-  padding-top: 6px; 
-  z-index: 2;
-  background: var(--primary-color); 
-  /* Slash DOWN from left to right (Mirrored angle) */
-  clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%);
-}
-
 .comparison-section {
-  background-color: #020305; /* Slightly darker than glob bg for contrast */
-  clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%);
   padding: 12vw 2rem 10rem 2rem;
   display: flex;
   flex-direction: column;

@@ -1,33 +1,5 @@
-.footer-wrapper {
-  position: relative;
-  width: 100vw;
-  margin-top: -6vw; 
-  padding-top: 6px; 
-  z-index: 4;
-  background: var(--primary-color); 
-  /* Slash DOWN from left to right (Mirrored angle) */
-  clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%);
-}
-
 .site-footer {
-  background-color: #020305; /* Deep black for footer */
-  clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%);
   padding: 12vw 2rem 4rem 2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.footer-wrapper-flat {
-  position: relative;
-  width: 100vw;
-  z-index: 4;
-  background: transparent;
-}
-
-.site-footer-flat {
-  background-color: #020305;
-  padding: 4rem 2rem 4rem 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -36,6 +8,14 @@
 .footer-global-container {
   width: 100vw;
   overflow: visible;
+}
+
+.site-footer-flat {
+  background-color: #020305;
+  padding: 4rem 2rem 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 /* CTA Container (2-column layout now) */

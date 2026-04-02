@@ -47,8 +47,7 @@ export default function ComparisonSlider() {
   }, [isDragging, handleMouseMove, handleMouseUp, handleTouchMove]);
 
   return (
-    <div className="comparison-section-wrapper">
-      <section className="comparison-section" id="comparison">
+    <section className="comparison-section" id="comparison">
         <div className="section-header">
           <h2 className="section-title">The <span className="highlight">Difference</span> is Visual</h2>
           <p className="section-subtitle">Slide to see how visual blocks simplify complex syntax.</p>
@@ -186,6 +185,5 @@ export default function ComparisonSlider() {
           </div>
         </div>
       </section>
-    </div>
   );
 }

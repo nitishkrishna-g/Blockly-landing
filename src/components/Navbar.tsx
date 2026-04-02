@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -6,15 +7,15 @@ export default function Navbar() {
     <nav className="glass-navbar">
       <div className="navbar-container">
         
-        <a href="/" className="navbar-brand" style={{ textDecoration: 'none' }}>
+        <Link href="/" className="navbar-brand" style={{ textDecoration: 'none' }}>
           <div className="nav-logo-icon"></div>
           <span className="nav-brand-text">Blockly</span>
-        </a>
+        </Link>
 
         <ul className="navbar-links">
-          <li><a href="/#features">Features</a></li>
-          <li><a href="/#comparison">Compare</a></li>
-          <li><a href="/#how-it-works">How It Works</a></li>
+          <li><Link href="/#features">Features</Link></li>
+          <li><Link href="/#comparison">Compare</Link></li>
+          <li><Link href="/#how-it-works">How It Works</Link></li>
         </ul>
 
         <div className="navbar-actions">

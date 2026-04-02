@@ -1,17 +1,4 @@
-.how-it-works-wrapper {
-  position: relative;
-  width: 100vw;
-  margin-top: -6vw; 
-  padding-top: 6px; 
-  z-index: 3;
-  background: var(--primary-color); 
-  /* Slash UP from left to right: Left Y=6vw, Right Y=0 */
-  clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%);
-}
-
 .how-it-works-section {
-  background-color: var(--bg-color); /* #040507 */
-  clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%);
   padding: 12vw 2rem 12rem 2rem;
   display: flex;
   flex-direction: column;

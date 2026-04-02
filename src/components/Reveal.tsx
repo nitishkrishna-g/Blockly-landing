@@ -17,12 +17,15 @@ export default function Reveal({ children, delay = 0, className = "", style = {}
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || isVisibleRef.current) return;
+    if (!el) return;
+
+    // If already revealed (e.g. BFCache restore where state is kept), bail out
+    if (isVisibleRef.current) return;
 
     let observer: IntersectionObserver | null = null;
     let intervalId: ReturnType<typeof setInterval> | null = null;
 
-    const cleanup = () => {
+    const cleanupDetection = () => {
       if (observer) { observer.disconnect(); observer = null; }
       window.removeEventListener('scroll', handleScroll);
       if (intervalId) { clearInterval(intervalId); intervalId = null; }
@@ -32,13 +35,13 @@ export default function Reveal({ children, delay = 0, className = "", style = {}
       if (isVisibleRef.current) return;
       isVisibleRef.current = true;
       setIsVisible(true);
-      cleanup();
+      cleanupDetection();
     };
 
     const checkVisibility = () => {
       if (isVisibleRef.current || !el) return;
       const rect = el.getBoundingClientRect();
-      // Element is in or above the viewport (scrolled past counts too)
+      // Element is in or above the viewport (scrolled past also counts)
       if (rect.top < window.innerHeight + 50) {
         reveal();
       }
@@ -57,14 +60,51 @@ export default function Reveal({ children, delay = 0, className = "", style = {}
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
 
-    // 3. Persistent interval (nuclear fallback - catches BFcache, scroll restoration, etc.)
+    // 3. Persistent interval (fallback for edge cases)
     intervalId = setInterval(checkVisibility, 250);
 
     // 4. Immediate check
     checkVisibility();
 
-    return cleanup;
+    return cleanupDetection;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // BFCache handler: when the browser restores the page from BFCache (back/forward),
+  // the JS state is frozen/resumed but the DOM may need re-syncing.
+  // This ensures all Reveal elements that should be visible are forced visible.
+  useEffect(() => {
+    const handlePageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        // Page was restored from BFCache — force all in-viewport Reveals visible
+        const el = ref.current;
+        if (!el) return;
+
+        // If already visible in state, ensure DOM matches
+        if (isVisibleRef.current) {
+          setIsVisible(true);
+          return;
+        }
+
+        // Check if element is in viewport and reveal instantly (no animation)
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 50) {
+          // Skip transition for instant reveal on BFCache restore
+          el.style.transition = 'none';
+          isVisibleRef.current = true;
+          setIsVisible(true);
+          // Re-enable transitions after a frame
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              el.style.transition = '';
+            });
+          });
+        }
+      }
+    };
+
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, []);
 
   return (
     <div
