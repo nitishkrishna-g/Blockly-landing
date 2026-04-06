@@ -6,7 +6,7 @@ import Reveal from './Reveal';
 export default function FeaturesGrid() {
   return (
     <section className="features-section" id="features">
-        <Reveal>
+        <Reveal direction="down">
           <div className="section-header">
             <h2 className="section-title">Why Build With <span className="highlight">Blocks?</span></h2>
             <p className="section-subtitle">Stop fighting the compiler. Start mastering the logic.</p>
@@ -15,7 +15,7 @@ export default function FeaturesGrid() {
         
         <div className="features-grid">
           {/* Feature 1 */}
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} direction="left">
             <div className="clay-card">
               <div className="icon-wrapper">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -28,7 +28,7 @@ export default function FeaturesGrid() {
           </Reveal>
 
           {/* Feature 2 */}
-          <Reveal delay={0.2}>
+          <Reveal delay={0.25} direction="up">
             <div className="clay-card">
               <div className="icon-wrapper">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -41,7 +41,7 @@ export default function FeaturesGrid() {
           </Reveal>
 
           {/* Feature 3 */}
-          <Reveal delay={0.3}>
+          <Reveal delay={0.4} direction="right">
             <div className="clay-card">
               <div className="icon-wrapper">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

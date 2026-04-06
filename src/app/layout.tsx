@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Outfit } from 'next/font/google';
 import './globals.css';
+import BottomBlur from '@/components/BottomBlur';
+
 const outfit = Outfit({ 
   subsets: ['latin'],
   variable: '--font-outfit',
@@ -21,6 +23,7 @@ export default function RootLayout({
     <html lang="en" className={outfit.variable}>
       <body>
         {children}
+        <BottomBlur />
       </body>
     </html>
   );

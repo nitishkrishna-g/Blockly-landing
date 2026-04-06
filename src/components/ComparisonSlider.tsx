@@ -70,11 +70,11 @@ export default function ComparisonSlider() {
                     <span className="keyword">using namespace</span> std;{'\n\n'}
                     <span className="keyword">int</span> <span className="function">main</span>() {'{\n'}
                     {'  '}<span className="keyword">int</span> a, b;{'\n'}
-                    {'  '}cout &lt;&lt; <span className="string">"enter value of a"</span>;{'\n'}
+                    {'  '}cout &lt;&lt; <span className="string">&quot;enter value of a&quot;</span>;{'\n'}
                     {'  '}cin &gt;&gt; a;{'\n'}
-                    {'  '}cout &lt;&lt; <span className="string">"enter value of b"</span>;{'\n'}
+                    {'  '}cout &lt;&lt; <span className="string">&quot;enter value of b&quot;</span>;{'\n'}
                     {'  '}cin &gt;&gt; b;{'\n'}
-                    {'  '}cout &lt;&lt; a + b <span className="error-msg">Error: expected ';'</span>{'\n'}
+                    {'  '}cout &lt;&lt; a + b <span className="error-msg">Error: expected &apos;;&apos;</span>{'\n'}
                     {'}'}
                   </code>
                 </pre>
@@ -98,7 +98,7 @@ export default function ComparisonSlider() {
                       <span>prompt for</span>
                       <div className="dropdown">number &#9662;</div>
                       <span>with message</span>
-                      <div className="text-input">" enter value of a "</div>
+                      <div className="text-input">&quot; enter value of a &quot;</div>
                     </div>
                   </div>
                 </div>
@@ -113,7 +113,7 @@ export default function ComparisonSlider() {
                       <span>prompt for</span>
                       <div className="dropdown">number &#9662;</div>
                       <span>with message</span>
-                      <div className="text-input">" enter value of b "</div>
+                      <div className="text-input">&quot; enter value of b &quot;</div>
                     </div>
                   </div>
                 </div>
@@ -133,11 +133,11 @@ export default function ComparisonSlider() {
               <div className="panel-label right-label">Blockly Logic</div>
             </div>
 
-            {/* SLIDER LINE (Inside wrapper so it gets clipped by border-radius) */}
+            {/* SLIDER LINE */}
             <div className="slider-line" style={{ left: `${sliderPosition}%` }}></div>
           </div>
 
-          {/* SLIDER HANDLE BUTTON (Outside wrapper so it can bleed out) */}
+          {/* SLIDER HANDLE BUTTON */}
           <div 
             className="slider-handle" 
             style={{ left: `${sliderPosition}%` }}

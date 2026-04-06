@@ -1,22 +1,60 @@
 /*
- * Reveal animation styles.
+ * Reveal animation styles — direction variants.
  * IMPORTANT: The base .reveal-wrapper must NOT set opacity:0 or transform,
  * because BFCache restoration can flash base styles before JS state is applied.
- * The hidden state is ONLY on .reveal-hidden.
+ * The hidden state is ONLY on .reveal-hidden-* classes.
  */
 .reveal-wrapper {
-  transition-property: opacity, transform;
-  transition-duration: 0.8s;
-  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-property: opacity, transform, filter;
+  transition-duration: 1s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
-.reveal-hidden {
+/* ── Direction: up (default) ── */
+.reveal-hidden-up {
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(40px) scale(0.97);
+  filter: blur(4px);
 }
 
+/* ── Direction: down ── */
+.reveal-hidden-down {
+  opacity: 0;
+  transform: translateY(-40px) scale(0.97);
+  filter: blur(4px);
+}
+
+/* ── Direction: left (slides in from the left) ── */
+.reveal-hidden-left {
+  opacity: 0;
+  transform: translateX(-50px) scale(0.97);
+  filter: blur(4px);
+}
+
+/* ── Direction: right (slides in from the right) ── */
+.reveal-hidden-right {
+  opacity: 0;
+  transform: translateX(50px) scale(0.97);
+  filter: blur(4px);
+}
+
+/* ── Direction: scale (pops in from center) ── */
+.reveal-hidden-scale {
+  opacity: 0;
+  transform: scale(0.85);
+  filter: blur(6px);
+}
+
+/* ── Direction: none (pure fade) ── */
+.reveal-hidden-none {
+  opacity: 0;
+  filter: blur(3px);
+}
+
+/* ── Visible state (universal) ── */
 .reveal-visible {
   opacity: 1 !important;
-  transform: translateY(0) !important;
+  transform: translateY(0) translateX(0) scale(1) !important;
+  filter: blur(0px) !important;
 }

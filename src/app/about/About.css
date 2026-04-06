@@ -9,8 +9,12 @@
 .about-hero {
   padding: 16vw 2rem 8vw 2rem;
   text-align: center;
+  position: relative;
+  overflow: hidden;
   background-image: 
-    radial-gradient(circle at center, rgba(0, 211, 150, 0.05) 0%, transparent 60%);
+    radial-gradient(circle at center, rgba(0, 211, 150, 0.07) 0%, transparent 55%),
+    radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
 }
 
 .hero-content {
@@ -40,6 +44,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(ellipse at 75% 20%, rgba(0, 211, 150, 0.05) 0%, transparent 45%),
+    radial-gradient(ellipse at 25% 80%, rgba(0, 211, 150, 0.04) 0%, transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
 .creators-grid {
@@ -106,9 +117,15 @@
 
 /* MISSION SECTION AND SLASH */
 .about-mission {
-  padding: 12vw 2rem 14vw 2rem; /* increased to prevent crushing element against the slash cut */
+  padding: 12vw 2rem 14vw 2rem;
   display: flex;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(ellipse at 30% 50%, rgba(0, 211, 150, 0.05) 0%, transparent 50%),
+    radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
 }
 
 .mission-container {
@@ -190,10 +207,16 @@
 
 /* CORE VALUES AND SLASH */
 .core-values-section {
-  padding: 10vw 2rem 4rem 2rem; /* significantly reduced bottom padding for footer gap */
+  padding: 10vw 2rem 4rem 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 50% 40%, rgba(0, 211, 150, 0.05) 0%, transparent 50%),
+    radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
 }
 
 .section-header.center {
@@ -259,15 +282,91 @@
 }
 
 @media (max-width: 768px) {
+  .about-hero {
+    padding: 10rem 1.25rem 4rem 1.25rem;
+  }
   .about-title {
-    font-size: 3.5rem;
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+    margin-bottom: 1.25rem;
+  }
+  .about-subtitle {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .creators-section {
+    padding: 8vw 1.25rem 6rem 1.25rem;
   }
   .creators-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+  .creator-card {
+    padding: 2rem 1.5rem;
+  }
+  .avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    border-width: 3px;
+  }
+  .avatar-placeholder svg {
+    width: 36px;
+    height: 36px;
+  }
+  .creator-name {
+    font-size: 1.4rem;
+  }
+  .creator-role {
+    font-size: 0.95rem;
+  }
+  .creator-bio {
+    font-size: 0.9rem;
+  }
+  .about-mission {
+    padding: 8vw 1.25rem 10vw 1.25rem;
+  }
+  .mission-container {
+    gap: 2rem;
+  }
+  .mission-text p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  .mission-visual {
+    padding: 2rem 1.5rem;
+    min-height: 240px;
+  }
+  .code-bad {
+    padding: 0.75rem 1rem;
+  }
+  .code-bad code {
+    font-size: 0.9rem;
+  }
+  .code-bad .error {
+    font-size: 0.8rem;
+  }
+  .block-good .v-block {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+  .core-values-section {
+    padding: 8vw 1.25rem 3rem 1.25rem;
+  }
   .values-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .value-card {
+    padding: 1.75rem 1.25rem;
+  }
+  .value-card h3 {
+    font-size: 1.15rem;
+  }
+  .value-card p {
+    font-size: 0.9rem;
+  }
+  .value-icon {
+    width: 50px;
+    height: 50px;
   }
 }
-

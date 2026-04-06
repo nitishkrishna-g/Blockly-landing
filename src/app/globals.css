@@ -6,6 +6,8 @@
   --secondary-color: rgba(255, 255, 255, 0.08);
   --highlight-color: #00d396;
   --glass-border: rgba(255, 255, 255, 0.1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 * {
@@ -35,6 +37,19 @@ body {
   overflow: hidden;
 }
 
+@keyframes heroVideoReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.12);
+    filter: brightness(0.6) blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: brightness(1.15) blur(0px);
+  }
+}
+
 .hero-video {
   position: absolute;
   top: 50%;
@@ -44,10 +59,15 @@ body {
   object-fit: cover;
   transform: translate(-50%, -50%);
   z-index: -2;
-  filter: brightness(1.15); /* Boosted to brighten the natural video */
+  filter: brightness(1.15);
+  animation: heroVideoReveal 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Left side deep blend overlay explicitly matching new #040507 background */
+@keyframes heroOverlayReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .hero::after {
   content: '';
   position: absolute;
@@ -55,9 +75,9 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  /* Faded completely out by 55% instead of 100% so the right side is fully exposed */
   background: linear-gradient(90deg, rgba(4, 5, 7, 0.95) 0%, rgba(4, 5, 7, 0.4) 30%, rgba(4, 5, 7, 0) 55%);
   z-index: -1;
+  animation: heroOverlayReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .hero-content-wrapper {
@@ -105,6 +125,12 @@ body {
   position: relative;
   display: inline-block;
   text-shadow: 0 0 30px rgba(0, 211, 150, 0.4);
+  animation: highlightPulse 3s ease-in-out infinite;
+}
+
+@keyframes highlightPulse {
+  0%, 100% { text-shadow: 0 0 30px rgba(0, 211, 150, 0.4); }
+  50% { text-shadow: 0 0 40px rgba(0, 211, 150, 0.6), 0 0 80px rgba(0, 211, 150, 0.15); }
 }
 
 .hero-subtitle {
@@ -131,21 +157,37 @@ body {
   border: none;
   border-radius: 50px;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo), filter 0.4s var(--ease-out-expo), background 0.3s ease;
   position: relative;
   overflow: hidden;
 }
 
+/* Shimmer sweep on hover */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition: left 0.6s var(--ease-out-expo);
+  pointer-events: none;
+}
+.btn:hover::after {
+  left: 100%;
+}
+
 .btn-primary {
   background: linear-gradient(135deg, var(--primary-color), var(--primary-glow));
-  color: #040507; /* Ensures strong contrast on the cyan button */
+  color: #040507;
   box-shadow: 0 8px 30px rgba(0, 211, 150, 0.3);
 }
 
 .btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 40px rgba(0, 211, 150, 0.5);
-  filter: brightness(1.1);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 16px 48px rgba(0, 211, 150, 0.45), 0 0 20px rgba(0, 211, 150, 0.2);
+  filter: brightness(1.08);
 }
 
 .btn-secondary {
@@ -158,38 +200,47 @@ body {
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.15);
-  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px) scale(1.02);
   border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 16px 40px rgba(4, 5, 7, 0.6), 0 0 15px rgba(255,255,255,0.03);
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(40px) scale(0.96); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
+}
+
+@keyframes glowExpand {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); filter: blur(60px); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(35px); }
 }
 
 .hero-content > * {
-  animation: fadeUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: fadeUp 1.4s var(--ease-out-expo) forwards;
   opacity: 0;
 }
 
 .text-glow-backdrop {
-  animation: fadeUp 1s ease-out forwards;
+  animation: glowExpand 2s var(--ease-out-expo) forwards;
   opacity: 0;
 }
 
-.hero-content > .hero-title { animation-delay: 0.1s; }
-.hero-content > .hero-subtitle { animation-delay: 0.3s; }
-.hero-content > .hero-actions { animation-delay: 0.5s; }
+.hero-content > .hero-title { animation-delay: 0.3s; }
+.hero-content > .hero-subtitle { animation-delay: 0.6s; }
+.hero-content > .hero-actions { animation-delay: 0.9s; }
 
 @media (max-width: 992px) {
   .hero-title { font-size: 3.5rem; }
+  .section-title { font-size: 2.5rem; }
 }
 
 @media (max-width: 768px) {
   .hero::after {
     background: linear-gradient(to top, rgba(4, 5, 7, 0.95) 0%, rgba(4, 5, 7, 0.7) 50%, rgba(4, 5, 7, 0) 100%);
   }
+  .hero-title { font-size: 2.5rem; letter-spacing: -0.5px; }
+  .hero-subtitle { font-size: 1rem; margin: 0 auto 2rem auto; }
   .hero-content-wrapper {
     display: flex;
     justify-content: center;
@@ -200,22 +251,47 @@ body {
     text-align: center;
     padding: 1rem;
   }
-  .hero-subtitle { margin: 0 auto 2.5rem auto; }
   .hero-actions {
     justify-content: center;
     flex-direction: column;
     width: 100%;
     gap: 1rem;
   }
-  .btn { width: 100%; }
+  .btn {
+    width: 100%;
+    font-size: 0.95rem;
+    padding: 0.9rem 1.75rem;
+  }
   .text-glow-backdrop {
     width: 140%;
     height: 120%;
   }
+  .section-title { font-size: 2rem; }
+  .section-subtitle { font-size: 1rem; }
+  .features-section {
+    padding: 8vw 1.25rem 6rem 1.25rem;
+  }
+  .clay-card {
+    padding: 1.75rem;
+    border-radius: 20px;
+  }
+  .icon-wrapper {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+  }
+  .card-title { font-size: 1.25rem; }
+  .card-desc { font-size: 0.9rem; }
 }
 
 .features-section {
   padding: 12vw 2rem 12rem 2rem;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(0, 211, 150, 0.06) 0%, transparent 50%),
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
 }
 
 .section-header {
@@ -249,13 +325,12 @@ body {
   border-radius: 30px;
   padding: 2.5rem;
   position: relative;
-  /* Dual inner shadows + outer drop shadow for inflated clay look */
   box-shadow: 
     10px 10px 30px rgba(0, 0, 0, 0.5),
     -10px -10px 30px rgba(255, 255, 255, 0.02),
     inset 6px 6px 15px rgba(255, 255, 255, 0.05),
     inset -6px -6px 15px rgba(0, 0, 0, 0.8);
-  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -280,6 +355,12 @@ body {
   justify-content: center;
   color: var(--primary-color);
   box-shadow: inset 2px 2px 10px rgba(255,255,255,0.05), inset -2px -2px 10px rgba(0,0,0,0.5);
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+}
+
+.clay-card:hover .icon-wrapper {
+  transform: translateY(-2px) rotate(-3deg);
+  box-shadow: inset 2px 2px 10px rgba(255,255,255,0.08), inset -2px -2px 10px rgba(0,0,0,0.5), 0 0 20px rgba(0, 211, 150, 0.15);
 }
 
 .card-title {

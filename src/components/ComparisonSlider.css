@@ -3,6 +3,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(ellipse at 20% 80%, rgba(0, 211, 150, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 211, 150, 0.03) 0%, transparent 40%),
+    radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
 }
 
 .comparison-content-row {
@@ -272,16 +279,22 @@
   justify-content: center;
 }
 
+@keyframes sliderGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(0, 211, 150, 0.6), 0 0 5px var(--primary-color); }
+  50% { box-shadow: 0 0 25px rgba(0, 211, 150, 0.9), 0 0 8px var(--primary-color); }
+}
+
 .slider-line {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 4px;
-  margin-left: -2px; /* Center on current percentage */
+  margin-left: -2px;
   background: var(--primary-color);
   box-shadow: 0 0 15px rgba(0, 211, 150, 0.8), 0 0 5px var(--primary-color);
   z-index: 11;
   pointer-events: none;
+  animation: sliderGlow 3s ease-in-out infinite;
 }
 
 .slider-button {
@@ -367,10 +380,19 @@
 }
 
 @media (max-width: 768px) {
+  .comparison-section {
+    padding: 8vw 1.25rem 6rem 1.25rem;
+  }
   .slider-container {
-    height: 400px;
+    height: 350px;
     margin-top: 1rem;
   }
-  .code-content { font-size: 0.8rem; padding: 1rem; }
-  .blockly-workspace { padding: 1.5rem; transform: scale(0.7); transform-origin: top left; }
+  .code-content { font-size: 0.75rem; padding: 0.75rem; }
+  .blockly-workspace { padding: 1rem; transform: scale(0.65); transform-origin: top left; }
+  .side-title { font-size: 1.6rem; }
+  .side-desc { font-size: 0.9rem; }
+  .benefit-details strong { font-size: 1rem; }
+  .benefit-details p { font-size: 0.85rem; }
+  .panel-label { font-size: 0.8rem; }
+  .editor-header { padding: 0.5rem 0.75rem; }
 }

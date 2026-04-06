@@ -3,6 +3,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    radial-gradient(ellipse at 85% 15%, rgba(0, 211, 150, 0.05) 0%, transparent 45%),
+    radial-gradient(ellipse at 10% 85%, rgba(0, 211, 150, 0.04) 0%, transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
 .timeline-container {
@@ -11,6 +18,11 @@
   width: 100%;
   margin: 4rem auto 0 auto;
   padding: 2rem 0;
+}
+
+@keyframes lineGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(0, 211, 150, 0.6), 0 0 5px var(--primary-color); }
+  50% { box-shadow: 0 0 25px rgba(0, 211, 150, 0.9), 0 0 10px var(--primary-color); }
 }
 
 .timeline-line {
@@ -23,6 +35,7 @@
   transform: translateX(-50%);
   box-shadow: 0 0 15px rgba(0, 211, 150, 0.8), 0 0 5px var(--primary-color);
   border-radius: 4px;
+  animation: lineGlow 4s ease-in-out infinite;
 }
 
 .timeline-item {
@@ -36,6 +49,11 @@
 
 .timeline-item:last-child {
   margin-bottom: 0;
+}
+
+@keyframes nodeGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 211, 150, 0.4); }
+  50% { box-shadow: 0 0 30px rgba(0, 211, 150, 0.7), 0 0 60px rgba(0, 211, 150, 0.15); }
 }
 
 .timeline-node {
@@ -52,6 +70,7 @@
   justify-content: center;
   z-index: 5;
   box-shadow: 0 0 20px rgba(0, 211, 150, 0.6);
+  animation: nodeGlow 4s ease-in-out infinite;
 }
 
 .node-inner {
@@ -67,7 +86,6 @@
 
 .timeline-content {
   width: 42%;
-  /* Claymorphic effect reused */
   background: var(--surface-color, #090a0f); 
   padding: 2.5rem;
   border-radius: 20px;
@@ -77,11 +95,11 @@
     inset 6px 6px 15px rgba(255, 255, 255, 0.05),
     inset -6px -6px 15px rgba(0, 0, 0, 0.8);
   border: none;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .timeline-content:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   box-shadow: 
     15px 15px 40px rgba(0, 211, 150, 0.15),
     -10px -10px 30px rgba(255, 255, 255, 0.02),
@@ -103,11 +121,24 @@
 
 /* Timeline Responsive Breakpoints */
 @media (max-width: 768px) {
+  .how-it-works-section {
+    padding: 8vw 1.25rem 6rem 1.25rem;
+  }
+  .timeline-container {
+    margin-top: 2rem;
+  }
   .timeline-line {
-    left: 40px;
+    left: 30px;
+    width: 3px;
   }
   .timeline-node {
-    left: 40px;
+    left: 30px;
+    width: 48px;
+    height: 48px;
+    border-width: 3px;
+  }
+  .node-inner {
+    font-size: 1.2rem;
   }
   .timeline-item, .timeline-item.left {
     flex-direction: row;
@@ -115,7 +146,16 @@
     margin-bottom: 3rem;
   }
   .timeline-content {
-    width: calc(100% - 100px);
+    width: calc(100% - 80px);
     padding: 1.5rem;
+    border-radius: 16px;
+  }
+  .timeline-content h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+  }
+  .timeline-content p {
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 }

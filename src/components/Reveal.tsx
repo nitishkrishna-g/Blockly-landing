@@ -3,14 +3,25 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './Reveal.css';
 
+type RevealDirection = 'up' | 'down' | 'left' | 'right' | 'scale' | 'none';
+
 interface RevealProps {
   children: React.ReactNode;
   delay?: number;
+  direction?: RevealDirection;
+  duration?: number;
   className?: string;
   style?: React.CSSProperties;
 }
 
-export default function Reveal({ children, delay = 0, className = "", style = {} }: RevealProps) {
+export default function Reveal({
+  children,
+  delay = 0,
+  direction = 'up',
+  duration,
+  className = "",
+  style = {},
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const isVisibleRef = useRef(false);
@@ -69,30 +80,23 @@ export default function Reveal({ children, delay = 0, className = "", style = {}
     return cleanupDetection;
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // BFCache handler: when the browser restores the page from BFCache (back/forward),
-  // the JS state is frozen/resumed but the DOM may need re-syncing.
-  // This ensures all Reveal elements that should be visible are forced visible.
+  // BFCache handler
   useEffect(() => {
     const handlePageShow = (e: PageTransitionEvent) => {
       if (e.persisted) {
-        // Page was restored from BFCache — force all in-viewport Reveals visible
         const el = ref.current;
         if (!el) return;
 
-        // If already visible in state, ensure DOM matches
         if (isVisibleRef.current) {
           setIsVisible(true);
           return;
         }
 
-        // Check if element is in viewport and reveal instantly (no animation)
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight + 50) {
-          // Skip transition for instant reveal on BFCache restore
           el.style.transition = 'none';
           isVisibleRef.current = true;
           setIsVisible(true);
-          // Re-enable transitions after a frame
           requestAnimationFrame(() => {
             requestAnimationFrame(() => {
               el.style.transition = '';
@@ -106,11 +110,14 @@ export default function Reveal({ children, delay = 0, className = "", style = {}
     return () => window.removeEventListener('pageshow', handlePageShow);
   }, []);
 
+  const hiddenClass = `reveal-hidden-${direction}`;
+  const durationStyle = duration ? { transitionDuration: `${duration}s` } : {};
+
   return (
     <div
       ref={ref}
-      className={`reveal-wrapper ${isVisible ? "reveal-visible" : "reveal-hidden"} ${className}`}
-      style={{ transitionDelay: `${delay}s`, ...style }}
+      className={`reveal-wrapper ${isVisible ? "reveal-visible" : hiddenClass} ${className}`}
+      style={{ transitionDelay: `${delay}s`, ...durationStyle, ...style }}
     >
       {children}
     </div>
