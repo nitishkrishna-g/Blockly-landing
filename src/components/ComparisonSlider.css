@@ -377,22 +377,70 @@
     flex-direction: column;
     gap: 3rem;
   }
+  .comparison-content-row > div:first-child {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
 }
 
 @media (max-width: 768px) {
   .comparison-section {
-    padding: 8vw 1.25rem 6rem 1.25rem;
+    padding: 18vw 1.25rem 18vw 1.25rem;
+  }
+  .comparison-content-row {
+    gap: 2.5rem;
   }
   .slider-container {
-    height: 350px;
+    height: 320px;
     margin-top: 1rem;
+    border-radius: 20px;
   }
-  .code-content { font-size: 0.75rem; padding: 0.75rem; }
-  .blockly-workspace { padding: 1rem; transform: scale(0.65); transform-origin: top left; }
-  .side-title { font-size: 1.6rem; }
+  .slider-container::after {
+    border-radius: 20px;
+  }
+  .panels-wrapper {
+    border-radius: 20px;
+  }
+  .code-content { font-size: 0.7rem; padding: 0.75rem 0.5rem; line-height: 1.4; }
+  .blockly-workspace { padding: 0.75rem; transform: scale(0.6); transform-origin: top left; }
+  .side-title { font-size: 1.5rem; }
   .side-desc { font-size: 0.9rem; }
   .benefit-details strong { font-size: 1rem; }
   .benefit-details p { font-size: 0.85rem; }
-  .panel-label { font-size: 0.8rem; }
-  .editor-header { padding: 0.5rem 0.75rem; }
+  .panel-label { font-size: 0.75rem; padding: 0.35rem 0.75rem; }
+  .editor-header { padding: 0.5rem 0.75rem; height: 32px; }
+  .editor-tab { font-size: 0.75rem; padding: 6px 10px; }
+  .hero-dots span { width: 8px; height: 8px; }
+  .hero-dots { gap: 5px; margin-right: 0.75rem; }
+  .benefits-list { gap: 0.75rem; }
+  .benefits-list li { gap: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+  .comparison-section {
+    padding: 20vw 1rem 20vw 1rem;
+  }
+  .comparison-content-row {
+    gap: 2rem;
+  }
+  .slider-container {
+    height: 280px;
+    border-radius: 16px;
+  }
+  .slider-container::after {
+    border-radius: 16px;
+  }
+  .panels-wrapper {
+    border-radius: 16px;
+  }
+  .code-content { font-size: 0.6rem; padding: 0.5rem 0.4rem; }
+  .blockly-workspace { transform: scale(0.48); }
+  .v-block { font-size: 12px; padding: 6px 8px; gap: 5px; }
+  .side-title { font-size: 1.25rem; }
+  .side-desc { font-size: 0.85rem; }
+  .benefit-details strong { font-size: 0.95rem; }
+  .benefit-details p { font-size: 0.8rem; }
+  .slider-button { width: 40px; height: 40px; border-width: 3px; }
+  .slider-button svg { width: 16px; }
+  .slider-handle { width: 40px; margin-left: -20px; }
 }

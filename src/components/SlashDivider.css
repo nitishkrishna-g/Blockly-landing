@@ -31,3 +31,43 @@
 .slash-inner-down {
   clip-path: polygon(-2% 0, 102% 6vw, 102% 102%, -2% 102%);
 }
+
+/* Mobile: reduce slash angle to save space */
+@media (max-width: 768px) {
+  .slash-wrapper-up,
+  .slash-wrapper-down {
+    margin-top: -4vw;
+  }
+  .slash-wrapper-up {
+    clip-path: polygon(-2% 4vw, 102% 0, 102% 102%, -2% 102%);
+  }
+  .slash-inner-up {
+    clip-path: polygon(-2% 4vw, 102% 0, 102% 102%, -2% 102%);
+  }
+  .slash-wrapper-down {
+    clip-path: polygon(-2% 0, 102% 4vw, 102% 102%, -2% 102%);
+  }
+  .slash-inner-down {
+    clip-path: polygon(-2% 0, 102% 4vw, 102% 102%, -2% 102%);
+  }
+}
+
+@media (max-width: 480px) {
+  .slash-wrapper-up,
+  .slash-wrapper-down {
+    margin-top: -3vw;
+  }
+  .slash-wrapper-up {
+    clip-path: polygon(-2% 3vw, 102% 0, 102% 102%, -2% 102%);
+  }
+  .slash-inner-up {
+    clip-path: polygon(-2% 3vw, 102% 0, 102% 102%, -2% 102%);
+  }
+  .slash-wrapper-down {
+    clip-path: polygon(-2% 0, 102% 3vw, 102% 102%, -2% 102%);
+  }
+  .slash-inner-down {
+    clip-path: polygon(-2% 0, 102% 3vw, 102% 102%, -2% 102%);
+  }
+}
+

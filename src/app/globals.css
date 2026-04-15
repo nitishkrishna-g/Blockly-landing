@@ -236,8 +236,17 @@ body {
 }
 
 @media (max-width: 768px) {
+  .hero {
+    height: 100svh; /* Use small viewport height for mobile browsers */
+  }
   .hero::after {
     background: linear-gradient(to top, rgba(4, 5, 7, 0.95) 0%, rgba(4, 5, 7, 0.7) 50%, rgba(4, 5, 7, 0) 100%);
+    width: 100%;
+    height: 100%;
+  }
+  .hero-video {
+    width: 100%;
+    height: 100%;
   }
   .hero-title { font-size: 2.5rem; letter-spacing: -0.5px; }
   .hero-subtitle { font-size: 1rem; margin: 0 auto 2rem auto; }
@@ -245,11 +254,13 @@ body {
     display: flex;
     justify-content: center;
     align-items: flex-end;
+    padding: 0 1rem;
     padding-bottom: 5rem;
   }
   .hero-content {
     text-align: center;
     padding: 1rem;
+    max-width: 100%;
   }
   .hero-actions {
     justify-content: center;
@@ -269,7 +280,7 @@ body {
   .section-title { font-size: 2rem; }
   .section-subtitle { font-size: 1rem; }
   .features-section {
-    padding: 8vw 1.25rem 6rem 1.25rem;
+    padding: 18vw 1.25rem 18vw 1.25rem;
   }
   .clay-card {
     padding: 1.75rem;
@@ -282,6 +293,30 @@ body {
   }
   .card-title { font-size: 1.25rem; }
   .card-desc { font-size: 0.9rem; }
+}
+
+/* Very small mobile screens */
+@media (max-width: 480px) {
+  .hero-title { font-size: 2rem; letter-spacing: -0.5px; margin-bottom: 1rem; }
+  .hero-subtitle { font-size: 0.9rem; line-height: 1.5; margin: 0 auto 1.5rem auto; }
+  .hero-content-wrapper {
+    padding-bottom: 3.5rem;
+  }
+  .btn {
+    font-size: 0.9rem;
+    padding: 0.85rem 1.5rem;
+  }
+  .section-title { font-size: 1.6rem; }
+  .section-subtitle { font-size: 0.9rem; }
+  .features-section {
+    padding: 20vw 1rem 20vw 1rem;
+  }
+  .clay-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  .card-title { font-size: 1.15rem; }
+  .card-desc { font-size: 0.85rem; }
 }
 
 .features-section {
@@ -309,6 +344,7 @@ body {
   font-size: 1.25rem;
   color: rgba(255, 255, 255, 0.7);
   font-weight: 300;
+  text-align: center;
 }
 
 .features-grid {

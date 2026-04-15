@@ -318,28 +318,44 @@
 
 @media (max-width: 768px) {
   .site-footer {
-    padding: 8vw 1.25rem 3rem 1.25rem;
+    padding: 18vw 1.25rem 18vw 1.25rem;
   }
   .site-footer-flat {
-    padding: 3rem 1.25rem 3rem 1.25rem;
+    padding: 4rem 1.25rem 4rem 1.25rem;
   }
   .cta-container {
-    margin: 0 auto 3rem auto;
+    margin: 0 auto 4rem auto;
   }
   .cta-title { font-size: 2rem; margin-bottom: 1rem; }
-  .cta-desc { font-size: 1rem; margin-bottom: 1.5rem; }
+  .cta-desc { font-size: 1rem; margin-bottom: 2.5rem; }
   .cta-button {
     font-size: 1rem;
     padding: 1rem 2.5rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .cta-actions {
+    flex-direction: column !important;
+    gap: 1rem !important;
+    align-items: stretch !important;
+    width: 100%;
   }
   .creators-link-button {
     font-size: 1rem;
-    padding: 0.7rem 1.25rem;
+    padding: 1rem 2.5rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .cta-right-actions {
+    margin-top: 0 !important;
+    width: 100%;
   }
   .footer-content {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 2rem;
+    gap: 2.5rem;
   }
   .footer-brand {
     display: flex;
@@ -357,16 +373,64 @@
   .footer-links-group ul {
     gap: 0.6rem;
   }
+  /* Hide floating cards on mobile — they overflow badly */
   .cta-visual-layer {
-    transform: scale(0.55);
-    height: 250px;
-    margin-top: 2rem;
+    display: none;
   }
   .footer-bottom {
     padding-top: 1.5rem;
     font-size: 0.8rem;
   }
   .footer-divider {
-    margin: 2rem 0;
+    margin: 3rem 0;
   }
 }
+
+@media (max-width: 480px) {
+  .site-footer {
+    padding: 20vw 1rem 20vw 1rem;
+  }
+  .site-footer-flat {
+    padding: 3rem 1rem 3rem 1rem;
+  }
+  .cta-container {
+    margin: 0 auto 3rem auto;
+  }
+  .cta-title { font-size: 1.6rem; margin-bottom: 0.75rem; }
+  .cta-desc { font-size: 0.9rem; margin-bottom: 2.5rem; line-height: 1.5; }
+  .cta-button {
+    font-size: 0.9rem;
+    padding: 0.85rem 2rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .creators-link-button {
+    font-size: 0.9rem;
+    padding: 0.85rem 2rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .footer-content {
+    gap: 2rem;
+  }
+  .footer-links-group h4 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .footer-links-group a {
+    font-size: 0.9rem;
+  }
+  .footer-bottom {
+    font-size: 0.75rem;
+    padding-top: 1rem;
+  }
+  .footer-brand .logo-mock {
+    font-size: 1.25rem;
+  }
+  .brand-desc {
+    font-size: 0.9rem;
+  }
+}
+

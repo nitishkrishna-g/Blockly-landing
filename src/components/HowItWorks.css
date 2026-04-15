@@ -122,10 +122,10 @@
 /* Timeline Responsive Breakpoints */
 @media (max-width: 768px) {
   .how-it-works-section {
-    padding: 8vw 1.25rem 6rem 1.25rem;
+    padding: 18vw 1.25rem 18vw 1.25rem;
   }
   .timeline-container {
-    margin-top: 2rem;
+    margin-top: 2.5rem;
   }
   .timeline-line {
     left: 30px;
@@ -143,7 +143,7 @@
   .timeline-item, .timeline-item.left {
     flex-direction: row;
     justify-content: flex-end;
-    margin-bottom: 3rem;
+    margin-bottom: 3.5rem;
   }
   .timeline-content {
     width: calc(100% - 80px);
@@ -159,3 +159,43 @@
     line-height: 1.5;
   }
 }
+
+@media (max-width: 480px) {
+  .how-it-works-section {
+    padding: 20vw 1rem 20vw 1rem;
+  }
+  .timeline-container {
+    margin-top: 2rem;
+    padding: 1.5rem 0;
+  }
+  .timeline-line {
+    left: 20px;
+    width: 2px;
+  }
+  .timeline-node {
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    border-width: 2px;
+  }
+  .node-inner {
+    font-size: 1rem;
+  }
+  .timeline-item, .timeline-item.left {
+    margin-bottom: 2.5rem;
+  }
+  .timeline-content {
+    width: calc(100% - 60px);
+    padding: 1.25rem;
+    border-radius: 14px;
+  }
+  .timeline-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+  .timeline-content p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+}
+
