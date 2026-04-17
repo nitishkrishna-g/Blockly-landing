@@ -34,6 +34,8 @@
   margin-bottom: 2rem;
   line-height: 1.1;
   letter-spacing: -2px;
+  opacity: 0;
+  animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
 }
 
 .about-subtitle {
@@ -43,6 +45,8 @@
   max-width: 650px;
   margin: 0 auto;
   text-align: center;
+  opacity: 0;
+  animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
 }
 
 .creators-section {
@@ -77,11 +81,10 @@
   padding: 3rem 2rem;
   gap: 1.5rem;
   background: #090a0f;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .creator-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-8px);
 }
 
 .avatar-placeholder {

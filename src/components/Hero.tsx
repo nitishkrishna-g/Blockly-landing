@@ -1,11 +1,9 @@
-import React from 'react';
-
 export default function Hero() {
   return (
     <section className="hero" id="hero">
       <video className="hero-video" autoPlay loop muted playsInline>
+        <source src="/hero-video.webm" type="video/webm" />
         <source src="/hero-video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
       </video>
       
       <div className="hero-content-wrapper">

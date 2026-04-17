@@ -8,48 +8,48 @@
   transition-property: opacity, transform, filter;
   transition-duration: 1s;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  will-change: opacity, transform, filter;
 }
 
 /* ── Direction: up (default) ── */
 .reveal-hidden-up {
   opacity: 0;
   transform: translateY(40px) scale(0.97);
-  filter: blur(4px);
+  filter: blur(8px);
 }
 
 /* ── Direction: down ── */
 .reveal-hidden-down {
   opacity: 0;
   transform: translateY(-40px) scale(0.97);
-  filter: blur(4px);
+  filter: blur(8px);
 }
 
 /* ── Direction: left (slides in from the left) ── */
 .reveal-hidden-left {
   opacity: 0;
   transform: translateX(-50px) scale(0.97);
-  filter: blur(4px);
+  filter: blur(8px);
 }
 
 /* ── Direction: right (slides in from the right) ── */
 .reveal-hidden-right {
   opacity: 0;
   transform: translateX(50px) scale(0.97);
-  filter: blur(4px);
+  filter: blur(8px);
 }
 
 /* ── Direction: scale (pops in from center) ── */
 .reveal-hidden-scale {
   opacity: 0;
   transform: scale(0.85);
-  filter: blur(6px);
+  filter: blur(8px);
 }
 
 /* ── Direction: none (pure fade) ── */
 .reveal-hidden-none {
   opacity: 0;
-  filter: blur(3px);
+  filter: blur(8px);
 }
 
 /* ── Visible state (universal) ── */

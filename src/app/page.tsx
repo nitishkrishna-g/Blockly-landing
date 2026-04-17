@@ -1,13 +1,14 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import Hero from '@/components/Hero';
 import FeaturesGrid from '@/components/FeaturesGrid';
-import ComparisonSlider from '@/components/ComparisonSlider';
-import HowItWorks from '@/components/HowItWorks';
-import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
-import Reveal from '@/components/Reveal';
 import SlashDivider from '@/components/SlashDivider';
+
+const ComparisonSlider = dynamic(() => import('@/components/ComparisonSlider'));
+const HowItWorks = dynamic(() => import('@/components/HowItWorks'));
+const Footer = dynamic(() => import('@/components/Footer'));
 
 export default function Home() {
   return (
@@ -15,26 +16,20 @@ export default function Home() {
       <Navbar />
       <Hero />
       <SlashDivider direction="up" zIndex={2}>
-        <Reveal>
-          <FeaturesGrid />
-        </Reveal>
+        <FeaturesGrid />
       </SlashDivider>
 
       <SlashDivider direction="down" innerBg="#020305" zIndex={2}>
-        <Reveal>
-          <ComparisonSlider />
-        </Reveal>
+        <ComparisonSlider />
       </SlashDivider>
 
       <SlashDivider direction="up" zIndex={3}>
-        <Reveal>
-          <HowItWorks />
-        </Reveal>
+        <HowItWorks />
       </SlashDivider>
 
-      <Reveal style={{ position: 'relative', zIndex: 4 }}>
+      <div style={{ position: 'relative', zIndex: 4 }}>
         <Footer />
-      </Reveal>
+      </div>
     </main>
   );
 }

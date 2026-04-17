@@ -1,54 +1,100 @@
 /* Shared Slash Divider — single source of truth for all slash angles */
 
-/* Common wrapper base */
+/* Wrapper: positioning only, no background (green is on slash-green-*) */
 .slash-wrapper-up,
 .slash-wrapper-down {
   position: relative;
   width: 100vw;
   margin-top: -6vw;
   padding-top: 6px;
-  background: var(--primary-color);
 }
 
-/* Common inner base */
+/* Green edge: absolutely fills wrapper, clipped to the slash shape.
+   Sits behind the inner (position:relative) so only the top stripe shows. */
+.slash-green-up,
+.slash-green-down {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-color);
+  pointer-events: none;
+}
+
+/* Inner content: always visible, sits above the green overlay */
 .slash-inner-up,
 .slash-inner-down {
   background-color: var(--bg-color);
+  position: relative;
 }
 
-/* UP direction: left-high, right-low */
-.slash-wrapper-up {
+/* UP direction: / tilt — left-low, right-high */
+.slash-green-up {
   clip-path: polygon(-2% 6vw, 102% 0, 102% 102%, -2% 102%);
 }
 .slash-inner-up {
   clip-path: polygon(-2% 6vw, 102% 0, 102% 102%, -2% 102%);
 }
 
-/* DOWN direction: left-low, right-high */
-.slash-wrapper-down {
+/* DOWN direction: \ tilt — left-high, right-low */
+.slash-green-down {
   clip-path: polygon(-2% 0, 102% 6vw, 102% 102%, -2% 102%);
 }
 .slash-inner-down {
   clip-path: polygon(-2% 0, 102% 6vw, 102% 102%, -2% 102%);
 }
 
-/* Mobile: reduce slash angle to save space */
+/* =====================================================
+   Green-edge-only entry animations.
+   Content (.slash-inner-*) is never touched — no blank sections.
+   opacity:0 for hidden so IntersectionObserver still fires.
+   fill-mode:both → "from" clip-path applied before first paint.
+   "up"   (/ tilt): sweep left → right
+   "down" (\ tilt): sweep right → left
+   ===================================================== */
+
+.slash-green-up.slash-hidden,
+.slash-green-down.slash-hidden {
+  opacity: 0;
+}
+
+@keyframes slashRevealUp {
+  from { clip-path: polygon(-2% 6vw, -2% 0, -2% 102%, -2% 102%); }
+  to   { clip-path: polygon(-2% 6vw, 102% 0, 102% 102%, -2% 102%); }
+}
+@keyframes slashRevealDown {
+  from { clip-path: polygon(102% 0, 102% 6vw, 102% 102%, 102% 102%); }
+  to   { clip-path: polygon(-2% 0, 102% 6vw, 102% 102%, -2% 102%); }
+}
+
+.slash-green-up.slash-animating {
+  animation: slashRevealUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: clip-path;
+}
+.slash-green-down.slash-animating {
+  animation: slashRevealDown 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: clip-path;
+}
+
+/* Mobile: reduce slash angle */
 @media (max-width: 768px) {
   .slash-wrapper-up,
   .slash-wrapper-down {
     margin-top: -4vw;
   }
-  .slash-wrapper-up {
-    clip-path: polygon(-2% 4vw, 102% 0, 102% 102%, -2% 102%);
+  .slash-green-up  { clip-path: polygon(-2% 4vw, 102% 0, 102% 102%, -2% 102%); }
+  .slash-inner-up  { clip-path: polygon(-2% 4vw, 102% 0, 102% 102%, -2% 102%); }
+  .slash-green-down { clip-path: polygon(-2% 0, 102% 4vw, 102% 102%, -2% 102%); }
+  .slash-inner-down { clip-path: polygon(-2% 0, 102% 4vw, 102% 102%, -2% 102%); }
+
+  @keyframes slashRevealUp {
+    from { clip-path: polygon(-2% 4vw, -2% 0, -2% 102%, -2% 102%); }
+    to   { clip-path: polygon(-2% 4vw, 102% 0, 102% 102%, -2% 102%); }
   }
-  .slash-inner-up {
-    clip-path: polygon(-2% 4vw, 102% 0, 102% 102%, -2% 102%);
-  }
-  .slash-wrapper-down {
-    clip-path: polygon(-2% 0, 102% 4vw, 102% 102%, -2% 102%);
-  }
-  .slash-inner-down {
-    clip-path: polygon(-2% 0, 102% 4vw, 102% 102%, -2% 102%);
+  @keyframes slashRevealDown {
+    from { clip-path: polygon(102% 0, 102% 4vw, 102% 102%, 102% 102%); }
+    to   { clip-path: polygon(-2% 0, 102% 4vw, 102% 102%, -2% 102%); }
   }
 }
 
@@ -57,17 +103,17 @@
   .slash-wrapper-down {
     margin-top: -3vw;
   }
-  .slash-wrapper-up {
-    clip-path: polygon(-2% 3vw, 102% 0, 102% 102%, -2% 102%);
+  .slash-green-up  { clip-path: polygon(-2% 3vw, 102% 0, 102% 102%, -2% 102%); }
+  .slash-inner-up  { clip-path: polygon(-2% 3vw, 102% 0, 102% 102%, -2% 102%); }
+  .slash-green-down { clip-path: polygon(-2% 0, 102% 3vw, 102% 102%, -2% 102%); }
+  .slash-inner-down { clip-path: polygon(-2% 0, 102% 3vw, 102% 102%, -2% 102%); }
+
+  @keyframes slashRevealUp {
+    from { clip-path: polygon(-2% 3vw, -2% 0, -2% 102%, -2% 102%); }
+    to   { clip-path: polygon(-2% 3vw, 102% 0, 102% 102%, -2% 102%); }
   }
-  .slash-inner-up {
-    clip-path: polygon(-2% 3vw, 102% 0, 102% 102%, -2% 102%);
-  }
-  .slash-wrapper-down {
-    clip-path: polygon(-2% 0, 102% 3vw, 102% 102%, -2% 102%);
-  }
-  .slash-inner-down {
-    clip-path: polygon(-2% 0, 102% 3vw, 102% 102%, -2% 102%);
+  @keyframes slashRevealDown {
+    from { clip-path: polygon(102% 0, 102% 3vw, 102% 102%, 102% 102%); }
+    to   { clip-path: polygon(-2% 0, 102% 3vw, 102% 102%, -2% 102%); }
   }
 }
-

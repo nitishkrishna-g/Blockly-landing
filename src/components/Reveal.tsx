@@ -34,12 +34,10 @@ export default function Reveal({
     if (isVisibleRef.current) return;
 
     let observer: IntersectionObserver | null = null;
-    let intervalId: ReturnType<typeof setInterval> | null = null;
 
     const cleanupDetection = () => {
       if (observer) { observer.disconnect(); observer = null; }
       window.removeEventListener('scroll', handleScroll);
-      if (intervalId) { clearInterval(intervalId); intervalId = null; }
     };
 
     const reveal = () => {
@@ -71,10 +69,7 @@ export default function Reveal({
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
 
-    // 3. Persistent interval (fallback for edge cases)
-    intervalId = setInterval(checkVisibility, 250);
-
-    // 4. Immediate check
+    // 3. Immediate check
     checkVisibility();
 
     return cleanupDetection;

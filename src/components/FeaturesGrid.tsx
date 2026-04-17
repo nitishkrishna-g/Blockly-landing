@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import Reveal from './Reveal';
 
 export default function FeaturesGrid() {
@@ -15,7 +14,7 @@ export default function FeaturesGrid() {
         
         <div className="features-grid">
           {/* Feature 1 */}
-          <Reveal delay={0.1} direction="left">
+          <Reveal delay={0.1} direction="up">
             <div className="clay-card">
               <div className="icon-wrapper">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -28,7 +27,7 @@ export default function FeaturesGrid() {
           </Reveal>
 
           {/* Feature 2 */}
-          <Reveal delay={0.25} direction="up">
+          <Reveal delay={0.2} direction="up">
             <div className="clay-card">
               <div className="icon-wrapper">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -41,7 +40,7 @@ export default function FeaturesGrid() {
           </Reveal>
 
           {/* Feature 3 */}
-          <Reveal delay={0.4} direction="right">
+          <Reveal delay={0.3} direction="up">
             <div className="clay-card">
               <div className="icon-wrapper">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

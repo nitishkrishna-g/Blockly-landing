@@ -1,12 +1,24 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import './ComparisonSlider.css';
+import Reveal from './Reveal';
 
 export default function ComparisonSlider() {
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
+  const isDraggingRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const startDrag = useCallback(() => {
+    isDraggingRef.current = true;
+    setIsDragging(true);
+  }, []);
+
+  const stopDrag = useCallback(() => {
+    isDraggingRef.current = false;
+    setIsDragging(false);
+  }, []);
 
   const handleMove = useCallback((clientX: number) => {
     if (!containerRef.current) return;
@@ -17,20 +29,20 @@ export default function ComparisonSlider() {
   }, []);
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
-    if (isDragging) handleMove(e.clientX);
-  }, [isDragging, handleMove]);
+    if (isDraggingRef.current) handleMove(e.clientX);
+  }, [handleMove]);
 
   const handleTouchMove = useCallback((e: TouchEvent) => {
-    if (isDragging) handleMove(e.touches[0].clientX);
-  }, [isDragging, handleMove]);
+    if (isDraggingRef.current) handleMove(e.touches[0].clientX);
+  }, [handleMove]);
 
-  const handleMouseUp = useCallback(() => setIsDragging(false), []);
+  const handleMouseUp = useCallback(() => stopDrag(), [stopDrag]);
 
   useEffect(() => {
     if (isDragging) {
       window.addEventListener('mousemove', handleMouseMove);
       window.addEventListener('mouseup', handleMouseUp);
-      window.addEventListener('touchmove', handleTouchMove);
+      window.addEventListener('touchmove', handleTouchMove, { passive: true });
       window.addEventListener('touchend', handleMouseUp);
     } else {
       window.removeEventListener('mousemove', handleMouseMove);
@@ -48,13 +60,15 @@ export default function ComparisonSlider() {
 
   return (
     <section className="comparison-section" id="comparison">
-        <div className="section-header">
-          <h2 className="section-title">The <span className="highlight">Difference</span> is Visual</h2>
-          <p className="section-subtitle">Slide to see how visual blocks simplify complex syntax.</p>
-        </div>
+        <Reveal direction="scale">
+          <div className="section-header">
+            <h2 className="section-title">The <span className="highlight">Difference</span> is Visual</h2>
+            <p className="section-subtitle">Slide to see how visual blocks simplify complex syntax.</p>
+          </div>
+        </Reveal>
 
         <div className="comparison-content-row">
-          <div style={{ width: '100%', maxWidth: '650px', flexShrink: 0 }}>
+          <Reveal direction="left" delay={0.15} style={{ width: '100%', maxWidth: '650px', flexShrink: 0 }}>
             <div className="slider-container" ref={containerRef}>
             <div className="panels-wrapper">
             {/* BOTTOM PANEL: Traditional Code */}
@@ -83,8 +97,8 @@ export default function ComparisonSlider() {
             </div>
 
             {/* TOP PANEL: Blockly visual representation */}
-            <div 
-              className="panel blockly-panel" 
+            <div
+              className="panel blockly-panel"
               style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
             >
               <div className="blockly-workspace">
@@ -138,11 +152,11 @@ export default function ComparisonSlider() {
           </div>
 
           {/* SLIDER HANDLE BUTTON */}
-          <div 
-            className="slider-handle" 
+          <div
+            className="slider-handle"
             style={{ left: `${sliderPosition}%` }}
-            onMouseDown={() => setIsDragging(true)}
-            onTouchStart={() => setIsDragging(true)}
+            onMouseDown={startDrag}
+            onTouchStart={startDrag}
           >
             <div className="slider-button">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -150,9 +164,9 @@ export default function ComparisonSlider() {
             </div>
             </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div style={{ flex: 1, display: 'flex' }}>
+          <Reveal direction="right" delay={0.25} style={{ flex: 1, display: 'flex' }}>
             <div className="comparison-text-content">
             <h3 className="side-title">Ditch the <span className="highlight">Boilerplate</span></h3>
             <p className="side-desc">
@@ -182,7 +196,7 @@ export default function ComparisonSlider() {
               </li>
             </ul>
           </div>
-          </div>
+          </Reveal>
         </div>
       </section>
   );
